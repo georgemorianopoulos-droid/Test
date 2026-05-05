@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+/* KaTeX rendered math */
+.math-content .katex-display {
+  @apply my-3 overflow-x-auto;
+}
+
+/* Question image display */
+.question-img {
+  @apply max-w-full rounded border border-gray-200 bg-white;
+}
+
+/* Print styles for exam export */
+@media print {
+  nav, aside, button, .no-print {
+    display: none !important;
+  }
+  .print-question {
+    page-break-inside: avoid;
+    @apply mb-8 pb-8 border-b border-gray-300;
+  }
+}
